@@ -12,13 +12,16 @@ Codex, Antigravity y los demás agentes que rulesync soporta.
 
 ## Instalar en un proyecto
 
-En el `rulesync.jsonc` del proyecto, fijado a un tag:
+En el `rulesync.jsonc` del proyecto, fijado a un tag. El transporte `git` no usa la API de GitHub, así que
+no depende de un token ni de su límite de consultas:
 
 ```jsonc
 {
   "sources": [
     {
-      "source": "nancucheo/skills-tools@v1.0.0",
+      "source": "https://github.com/nancucheo/skills-tools.git",
+      "transport": "git",
+      "ref": "v1.0.0",
       "skills": ["mvp-lean-inception", "mvp-prototype", "mvp-to-specs"]
     }
   ]
